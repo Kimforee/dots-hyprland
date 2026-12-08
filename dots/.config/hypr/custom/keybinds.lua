@@ -4,7 +4,13 @@
 hl.bind("CTRL+SUPER+ALT+Slash", hl.dsp.exec_cmd("xdg-open ~/.config/hypr/custom/keybinds.lua"), {description = "Edit extra keybinds"})
 
 -- Add stuff here
-hl.bind("ALT + Tab", hl.dsp.focus({ workspace = "e+1" }))
+-- hl.bind("ALT + Tab", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind("ALT + Tab", function()
+    local monitors = hl.get_monitors()
+    if monitors and #monitors > 1 then
+        hl.dispatch(hl.dsp.focus({ monitor = "+1" }))
+    end
+end, { description = "Monitor: Switch between monitors" })
 
 -- To switch between windows in a floating workspace:
 hl.bind("CTRL + Tab", hl.dsp.focus({ workspace = "prev" }))
